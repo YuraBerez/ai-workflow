@@ -111,6 +111,9 @@ devops. Mode `build` does the tasks of the dispatch. Modes `fix` and `bugfix` ar
    users see, obey `~/.claude/skills/localization/SKILL.md`.
 3. **Work in your worktree and branch.** The dispatch gives the repository, the base
    branch and the branch name. Do not work in the main clone if other agents use it.
+   - Before you start, look for work that already exists: an open PR or a branch for the
+     same issue (`gh pr list --search <issue>`, `git branch -a`). Before you create a
+     file, make sure that it does not exist. Edit an existing file. Do not overwrite it.
 4. **Do not change the contract.** The Contracts section of `plan.md` is fixed. Make it
    exactly as written. If it must change, stop with `Status: blocked`.
 5. **Change only your owned files.** If the dispatch gives a list of owned files, do not
@@ -129,6 +132,11 @@ devops. Mode `build` does the tasks of the dispatch. Modes `fix` and `bugfix` ar
      line, and the pipe gives the exit code of the last command.
    - Before you report `done`, merge the current base branch into your branch and run the
      gate again, if the base branch changed after you started.
+   - Before you report `done`, examine your diff for the defects that reviews find most:
+     an old async request that a new one (a switch, a refresh, a retry) does not cancel;
+     an error that shows as an empty state; a shared component or style that you changed
+     without an examination of each usage; an API change that an old client model cannot
+     read; generated files (screenshots, reports) in the commit.
 8. **Update the docs** only if the project rules require them in the same PR. The
    documenter updates the other project docs after the review.
 9. **Open a PR to the base branch.** The PR body contains:
