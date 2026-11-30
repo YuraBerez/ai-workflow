@@ -195,10 +195,10 @@ phase 1 was skipped. For the `small` track, use mode `short`.
    the spec as requirements or questions. If all three agents were skipped, skip this
    step.
 3. Collect the blocking and important questions from `spec.md` and from the reports.
-   Remove duplicates. Ask the user all questions in one group:
-   - Use AskUserQuestion for questions with options, with a maximum of four questions
-     in each call.
-   - Use a numbered list in the reply for other questions.
+   Remove duplicates. Ask the user the questions with the `ask-questions` skill:
+   AskUserQuestion, step by step, a maximum of four questions in each call, the
+   recommended option first. Use a numbered list in the reply only for questions that
+   have no options.
 4. Do not answer a question yourself. If the user tells you to use the defaults, tell
    this to the business-analyst.
 5. Dispatch business-analyst in mode `answers`, with the answers of the user.
@@ -370,7 +370,7 @@ question needs more than a few web searches, dispatch the researcher:
 - **Examine the results from the files and git, not from the reports.**
 - **Record each run** in the Runs table of `status.md`.
 - **Agents cannot ask the user.** Collect their questions, remove duplicates, and ask the
-  user in one group.
+  user with the `ask-questions` skill.
 
 ## Model and effort
 
