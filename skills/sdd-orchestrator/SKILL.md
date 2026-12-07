@@ -381,7 +381,7 @@ that can do the task well.
 
 | Complexity | Examples | Model | Effort |
 |------------|----------|-------|--------|
-| Mechanical | rename, text or translation change in named files, a small doc update | `haiku` | `low` |
+| Mechanical | rename, text or translation change in named files, a small doc or config value update, a merge of the base branch into a PR branch, a fix round of 1–2 review comments that name the file and the change | `haiku` | `low` |
 | Usual | a brief, a spec, a UX review, a checklist, an implementation task, a bug fix with a clear cause, a fix round, a PR review, docs | `sonnet` | `medium` |
 | Complex | a large spec with many rules, a task with many files, a static review of a large diff, a runtime test of many flows, market research with many sources | `sonnet` | `high` |
 | Critical | the plan and its review, contracts between platforms, the contract check, security, permissions, payments, money calculations, migrations of production data, a legal review with 🔴 risk, the review of a high-risk PR | `opus` | `high` |
@@ -398,6 +398,27 @@ Obey these rules:
 - Use `max` only when the user asks for it.
 - If the user gives a model or an effort for a task, use it.
 - Record the model and the effort of each run in the Runs table of `status.md`.
+- Always give the `model` and the `effort` in the Agent call, so that the selection is
+  deliberate. A mechanical fix round goes to `haiku` also when `sonnet` did the PR.
+
+## Token economy
+
+Each turn of a session reads its full context again. These rules keep the cost low:
+
+- **Re-review reads only the change.** A re-review examines only the fix commits
+  (`git diff <reviewed-sha>..HEAD`) and the open threads, never the full PR again.
+- **Text before images.** Ask the user for the text of an error, not a screenshot, when the
+  text is sufficient. Read an image only for a visual check. Each image stays in the context
+  for all later turns.
+- **One session for each topic.** When a topic is complete (its PRs are merged or are with
+  the user), write the open items to `status.md` and tell the user that `/clear` is a good
+  point. A long session with mixed topics costs more than a new session.
+- **Quiet commands.** Send long command output through `tail` or a failures-only reporter.
+  Read the part of a file that you need (`grep -n`, then a line range).
+- **A local model only for single calls.** A local model with a small context window cannot
+  run an agent loop: the agent system prompt and the tool output fill its context. Give it
+  only single-call text tasks without tools, for example a translation, a changelog entry or
+  a summary of a long log. Examine its result before you use it.
 
 ## Hard rules
 
