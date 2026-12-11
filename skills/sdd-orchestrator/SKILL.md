@@ -287,7 +287,12 @@ phase 1 was skipped. For the `small` track, use mode `short`.
    Approval of one plan is not approval of the next plan.
 5. Merge each PR in the sequence of the plan:
    - Before each merge, examine that CI is green and that no review thread is open.
+     A merge script must check the current head commit: each check must be completed and
+     successful. If a retry of a failed check fails N times, stop and report. Do not
+     merge. A retry takes time to register, so wait until the new run is completed.
    - Merge with the merge method of the project.
+   - If two merged PRs changed the same contract, run the full test suite on the base
+     branch before the next release.
    - Wait for the deploy, if the merge starts one.
    - Dispatch tester in mode `runtime` with the environment of the deploy. The tester
      runs the P1 smoke checks and writes `release-check.md`.
