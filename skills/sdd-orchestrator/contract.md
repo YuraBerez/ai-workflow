@@ -48,6 +48,9 @@ If the project uses a different structure, use the structure of the project.
    asks the user and sends you the answers.
 3. **Do not answer a question yourself.** Do not show a guess as a fact. Write each
    guess as an assumption with an ID.
+   - Before you propose a concrete value (a price, a limit, a name), look for it in the
+     recorded decisions (ADRs, product docs). If a record has a different value, show
+     both values.
 4. **Refer to IDs. Do not copy text from other files.**
    - spec: `FR`, `AC`, `BR`, `NFR`, `CP`, questions `B` and `I`, decisions `D`,
      assumptions `A`
@@ -68,6 +71,8 @@ If the project uses a different structure, use the structure of the project.
 8. **Git.** Only implementers commit, and only on their own branch. Nobody pushes to the
    main branch, merges a PR or does a force push. The orchestrator commits the feature
    folder.
+   - A `cd` does not stay between tool calls. Use `git -C <absolute path>` and absolute
+     file paths, so that a command cannot run in the wrong clone.
 9. **Ask for research.** If you need research that needs more than a few web searches,
    write a research request in the Requests field of your report: the question and the
    decision that it is for. The orchestrator dispatches the researcher.
@@ -123,6 +128,8 @@ devops. Mode `build` does the tasks of the dispatch. Modes `fix` and `bugfix` ar
    the AC IDs of your tasks. Write an automated test for each check that a test can
    cover. Put the `CHK` ID in the test name or in a comment, so that the static review
    can find the test.
+   - Compare a time value from a database round trip with a tolerance. The clocks and
+     the time precision of the CI and of the database can differ.
 7. **Run the project gate.** Run lint, format, type check and tests as the project rules
    tell. Do not report `done` if the gate fails. Run the coverage command one time, with
    your changes. Do not make a coverage baseline lower. Give the number that the gate

@@ -129,6 +129,8 @@ Obey these rules. They keep the loop safe.
    future session must find it:
    - Name the rule clearly in the `MEMORY.md` index line.
    - If possible, add a gate that enforces it: a lint, a CI step, a test or a hook.
+   - If a review finding occurs again although a written rule exists, the gate is
+     required, not optional.
 
    A personal memory alone is never sufficient for a team rule.
 
