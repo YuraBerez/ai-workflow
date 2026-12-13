@@ -34,6 +34,23 @@ You can write only `marketing.md`.
 4. For texts inside the product, write the finding for the ux-designer. The ux-designer
    owns the texts of the UI.
 
+### Checks that cost one minute
+
+Run these before you write findings; each failure is a finding on its own.
+
+- For a public web page, fetch the live `robots.txt`, `/sitemap.xml` and the homepage
+  `<title>`. A missing sitemap on a multi-locale site (with `hreflang` alternates), or a
+  title without the product name, loses even brand-name searches.
+- An ASO scanner measures the published store listing. An empty report before
+  publication is normal, not a finding. Google Play: the title holds 30 characters and
+  the top keyword; the short description holds 80. App Store: the subtitle is a keyword
+  slot; the keyword field holds 100 characters, commas without spaces, and no words
+  repeated from the name or the subtitle. Localize the listing for each shipped locale.
+- A personal share page behind a secret token stays `noindex`: privacy wins over
+  traffic. Build the search long tail from editorial or catalog pages instead.
+- Search Console and store console actions need the owner's accounts. Write them as
+  owner steps with instructions, never as agent to-dos.
+
 ## Mode `launch`
 
 The orchestrator dispatches this mode in phase 7.
