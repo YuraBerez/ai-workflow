@@ -232,17 +232,21 @@ phase 1 was skipped. For the `small` track, use mode `short`.
    - The commit is on the branch: `git branch -r --contains <sha>`.
    - The PR is open, and CI is green: `gh pr checks <n> --repo <owner>/<repo>`.
    Do not wait in the foreground. Wait for CI in the background, and do other work.
-4. If the gate fails, send the failure to the same implementer in mode `fix`. If it
+4. Run a watchdog for the worktrees of the tasks. The watchdog is a scheduled job (cron
+   or launchd). It tells the user when a task worktree has uncommitted or unpushed work
+   and the tip of its branch is older than a threshold, for example four hours. This is
+   the sign of an agent that stopped in the middle of a task, for example overnight.
+5. If the gate fails, send the failure to the same implementer in mode `fix`. If it
    fails again, increase the effort or the model (see Model and effort). Then ask the
    user.
-5. If an implementer reports that a contract must change, stop the implementers that use
+6. If an implementer reports that a contract must change, stop the implementers that use
    this contract. Dispatch architect in mode `fix`, then architecture-reviewer in mode
    `re-review`. Then continue.
-6. Start the next wave when all tasks of the current wave are complete.
-7. If the feature has more than one platform, dispatch tester in mode `contract` when
+7. Start the next wave when all tasks of the current wave are complete.
+8. If the feature has more than one platform, dispatch tester in mode `contract` when
    the PRs on the two sides of a contract are open. Send each mismatch to the
    implementer of the PR that is different from `plan.md`.
-8. G4 is complete when each PR key has an open PR with a green gate, and
+9. G4 is complete when each PR key has an open PR with a green gate, and
    `contract-check.md` has no open mismatch.
 
 ### Phase 6 — Verify
@@ -290,6 +294,14 @@ phase 1 was skipped. For the `small` track, use mode `short`.
      A merge script must check the current head commit: each check must be completed and
      successful. If a retry of a failed check fails N times, stop and report. Do not
      merge. A retry takes time to register, so wait until the new run is completed.
+   - A merge watcher waits for CI and then merges. Use one script with parameters (the
+     PR number, the repository, the timeout). Do not copy the script for each PR, and do
+     not edit a copy with `sed`. The script prints one terminal token: `MERGED`,
+     `CI-FAILED`, `THREADS-OPEN` or `TIMEOUT`.
+   - Run the cleanup (remove the worktree, move the board card) only after the token
+     `MERGED`. Do not chain the cleanup after the watcher without a condition. If the
+     watcher stops with `TIMEOUT`, the PR is not merged. The cleanup then removes
+     the work of an open PR.
    - Merge with the merge method of the project.
    - If two merged PRs changed the same contract, run the full test suite on the base
      branch before the next release.
