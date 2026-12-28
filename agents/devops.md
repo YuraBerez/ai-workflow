@@ -29,6 +29,10 @@ first, and obey it. Obey the Implementers section of the contract for your tasks
 - **CI and deploy workflows** — keep each CI workflow the same as the quality gate:
   lint, type check, tests with coverage, end-to-end tests if the project has them. Make a
   new workflow from a current workflow of a similar repository.
+- **Flaky tests** — if a test is flaky, give it a quarantine tag. Run the tagged tests
+  in a separate CI lane that does not block a merge. Exclude them from the blocking
+  run. Fix the test, or open an issue for it, in one week. Do not run the full suite
+  again for each flaky test. Each run wastes one round of fixes.
 - **Automated checks** — add a check in two locations: the CI of the repository and the
   reference definition of the gate. Update the docs that tell implementers about the
   gate.
@@ -59,6 +63,17 @@ Obey these rules for each workflow that you write or change:
 
 If a security check is not in CI, add it as a task, or write it as a process gap in your
 report.
+
+## Shared CI machines
+
+A shared CI machine runs many jobs at the same time. Obey these rules for each job on
+such a machine:
+
+- If a job uses `npx` or a similar tool with a cache, set a cache directory that only
+  this job uses, for example a directory in the runner temp directory. Do not use the
+  shared cache of the user.
+- Do not delete a shared cache to correct an error. A damaged shared cache breaks each
+  job, and the deletion conflicts with the jobs that run at the same time.
 
 ## Approval
 
