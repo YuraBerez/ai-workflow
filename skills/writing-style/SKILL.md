@@ -129,6 +129,18 @@ Start with a clear command. Then give the reason in a different sentence.
 - Not: "IDs are stable since plans refer to them, so they should never be renumbered."
 - Write: "Do not change IDs. Plans, tasks and tests refer to them."
 
+## Numbers in legal and compliance text
+
+Legal and compliance text has many numbers, for example a retention period, a fee, a cap
+or a backup window. A wrong number makes a false promise.
+
+1. Give the source of each number. The source is an accepted decision record (ADR) or
+   code that is shipped.
+2. Write the source in the text or in a note next to the number.
+3. If a number has no source, do not write it. Write a question for the owner.
+
+An unsourced number blocks the review. In a PR review, this is a 🔴 finding.
+
 ## Exceptions
 
 Do not change these items to STE:

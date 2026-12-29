@@ -68,6 +68,9 @@ If the project uses a different structure, use the structure of the project.
    ASD-STE100. Read `~/.claude/skills/writing-style/SKILL.md`.
 7. **Show evidence.** A claim about code has a `file:line` reference. A claim about a
    law, a license or an external service has a source URL.
+   - The merge history is the source for the state of a feature. Before legal text, a
+     release note or a dependency decision says that a feature is planned or shipped,
+     read the git log of the target branch. The status line of a doc can be old.
 8. **Git.** Only implementers commit, and only on their own branch. Nobody pushes to the
    main branch, merges a PR or does a force push. The orchestrator commits the feature
    folder.
@@ -134,6 +137,9 @@ devops. Mode `build` does the tasks of the dispatch. Modes `fix` and `bugfix` ar
    tell. Do not report `done` if the gate fails. Run the coverage command one time, with
    your changes. Do not make a coverage baseline lower. Give the number that the gate
    shows.
+   - While you work, run only the test files of the changed functionality and of the
+     adjacent areas. CI runs the full suite and the coverage gate. Run the full local
+     gate one time, before the final push. Do not run it again in each fix round.
    - Run each gate command alone and examine its exit code. Do not decide the result
      from output that a pipe (`| tail`, `| grep`) filtered: a filter can hide the error
      line, and the pipe gives the exit code of the last command.
