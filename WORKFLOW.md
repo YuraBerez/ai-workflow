@@ -93,6 +93,14 @@ from the Release sequence of `plan.md`:
 After each deploy, the tester runs the P1 smoke checks. If a check fails, the merge plan
 stops, and the orchestrator proposes a rollback to the user.
 
+Parallel pull requests that each add a changelog entry conflict on neighbouring lines of
+the same `[Unreleased]` block. Set the union merge driver for the changelog
+(`CHANGELOG.md merge=union` in `.gitattributes`): a merge then keeps both entries and
+needs no hand resolution. The driver gives no conflict signal, so after a merge a glance
+checks that no blank line above a heading was eaten. A hand-written resolver script is
+worse: one of ours once handled only the first conflict block and committed the markers
+of the second one.
+
 ## Change requests
 
 If the user changes a requirement after G2, the orchestrator:
