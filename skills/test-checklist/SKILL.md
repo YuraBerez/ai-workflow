@@ -138,6 +138,9 @@ For each risk that applies, write one or more checks. These are the usual failur
 - A user gets access through a direct URL or the API without permission.
 - The input is very long or has special characters.
 - A different browser tab shows old data.
+- A mobile app is closed and opened again, updated, or deleted and installed again. The
+  user session must stay after a restart and an update. It must stop after a reinstall.
+- A read from local or secure storage fails.
 
 **Non-functional (NF)** — trigger: an NFR in the spec.
 

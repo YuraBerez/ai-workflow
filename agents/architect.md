@@ -46,6 +46,7 @@ report, give each finding that you did not correct, with the reason.
 ### Backend
 ### Web
 ### Mobile
+<for a change to the session or to local data: the migration of the old data, and how the session stays after a restart and an update and stops after a reinstall (see "Session and local data" in agents/mobile-implementer.md)>
 
 ## Data model
 <entities, fields, indexes. Migrations: what they add or change, the default or backfill for each new required column>
